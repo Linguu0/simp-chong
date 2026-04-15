@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simp Chong — 50 Fun Date Ideas</title>
+  <meta name="description" content="50 romantic date ideas to do instead of just going out to eat. Made with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0c0a14;
+      --card-bg: rgba(22, 16, 38, 0.8);
+      --card-border: rgba(255,255,255,0.06);
+      --pink: #e84393;
+      --pink-soft: #fd79a8;
+      --gold: #f9ca24;
+      --purple: #a29bfe;
+      --text: #f0e6ff;
+      --text-dim: #9b84b2;
+      --font: 'Quicksand', sans-serif;
+      --fancy: 'Dancing Script', cursive;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ═══ Floating Hearts Background ═══ */
+    .bg-hearts {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .bg-hearts span {
+      position: absolute; font-size: 1rem; opacity: 0;
+      animation: floatHeart linear infinite;
+    }
+    @keyframes floatHeart {
+      0% { opacity: 0; transform: translateY(100vh) rotate(0deg) scale(0.6); }
+      10% { opacity: 0.15; }
+      90% { opacity: 0.15; }
+      100% { opacity: 0; transform: translateY(-10vh) rotate(30deg) scale(1); }
+    }
+
+    /* ═══ Hero ═══ */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 40px 20px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 80%, rgba(232,67,147,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-emoji { font-size: 4rem; margin-bottom: 12px; animation: pulse 2.5s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .hero h1 {
+      font-family: var(--fancy); font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.1; margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--text-dim);
+      max-width: 500px; line-height: 1.6; margin-bottom: 32px; font-weight: 300;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 40px; border: none; border-radius: 50px;
+      background: linear-gradient(135deg, var(--pink), #c44569);
+      color: #fff; font-family: var(--font); font-size: 1.1rem;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 30px rgba(232,67,147,0.3);
+    }
+    .hero-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 40px rgba(232,67,147,0.45);
+    }
+
+    /* ═══ Progress Bar ═══ */
+    .progress-section {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(12,10,20,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 14px 24px; display: flex; align-items: center;
+      justify-content: space-between; gap: 16px;
+    }
+    .progress-left { display: flex; align-items: center; gap: 12px; }
+    .progress-label {
+      font-family: var(--fancy); font-size: 1.1rem; color: var(--pink-soft);
+    }
+    .progress-count { font-size: 0.85rem; color: var(--text-dim); }
+    .progress-bar-wrap {
+      flex: 1; max-width: 300px; height: 6px;
+      background: rgba(255,255,255,0.06); border-radius: 6px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; width: 0%; border-radius: 6px;
+      background: linear-gradient(90deg, var(--pink), var(--gold));
+      transition: width 0.6s ease;
+    }
+    .progress-hearts {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 0.95rem; color: var(--pink-soft);
+    }
+
+    /* ═══ Date Grid ═══ */
+    .dates-section {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .dates-section h2 {
+      font-family: var(--fancy); font-size: 2rem;
+      text-align: center; margin-bottom: 32px;
+      color: var(--pink-soft);
+    }
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    /* ═══ Date Card ═══ */
+    .date-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px; padding: 22px 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+      cursor: pointer; transition: all 0.25s ease;
+      position: relative; overflow: hidden;
+    }
+    .date-card:hover {
+      border-color: rgba(232,67,147,0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,67,147,0.08);
+    }
+    .date-card.completed {
+      border-color: rgba(232,67,147,0.18);
+      background: rgba(232,67,147,0.06);
+    }
+    .date-card.completed .card-num { color: var(--pink); }
+    .date-card.completed .card-check { opacity: 1; transform: scale(1); }
+
+    .card-num {
+      font-family: var(--fancy); font-size: 1.8rem; font-weight: 700;
+      color: var(--purple); min-width: 36px; line-height: 1;
+      padding-top: 2px;
+    }
+    .card-body { flex: 1; }
+    .card-title {
+      font-size: 0.95rem; font-weight: 600; margin-bottom: 4px;
+      line-height: 1.35; color: var(--text);
+    }
+    .card-desc {
+      font-size: 0.82rem; color: var(--text-dim); line-height: 1.5;
+      font-weight: 300;
+    }
+    .card-icon { font-size: 1.5rem; }
+    .card-check {
+      position: absolute; top: 12px; right: 14px;
+      font-size: 1.1rem; opacity: 0;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform: scale(0.5);
+    }
+
+    /* ═══ Heart pop animation ═══ */
+    .heart-pop {
+      position: fixed; pointer-events: none; z-index: 999;
+      font-size: 2rem; animation: popUp 1s ease-out forwards;
+    }
+    @keyframes popUp {
+      0% { opacity: 1; transform: scale(0.5) translateY(0); }
+      60% { opacity: 1; transform: scale(1.3) translateY(-60px); }
+      100% { opacity: 0; transform: scale(0.8) translateY(-120px); }
+    }
+
+    /* ═══ Footer ═══ */
+    .footer {
+      text-align: center; padding: 30px 20px;
+      font-family: var(--fancy); font-size: 0.9rem;
+      color: rgba(250,177,200,0.4);
+      position: relative; z-index: 1;
+    }
+    .footer:hover { color: rgba(250,177,200,0.7); }
+
+    /* ═══ Responsive ═══ */
+    @media (max-width: 600px) {
+      .dates-grid { grid-template-columns: 1fr; }
+      .progress-section { padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
+      .progress-bar-wrap { max-width: 100%; order: 3; flex-basis: 100%; }
+      .hero-btn { padding: 14px 32px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts background -->
+  <div class="bg-hearts" id="bg-hearts"></div>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-emoji">💕</div>
+    <h1>Simp Chong</h1>
+    <p>50 fun date ideas to do instead of just going out to eat. Track the ones you've done together.</p>
+    <a href="#dates" class="hero-btn">💖 See All Date Ideas</a>
+  </section>
+
+  <!-- Sticky Progress -->
+  <div class="progress-section" id="progress-bar">
+    <div class="progress-left">
+      <span class="progress-label">Our Journey</span>
+      <span class="progress-count" id="progress-count">0 / 50</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-hearts">💖 <span id="heart-count">0</span></div>
+  </div>
+
+  <!-- Dates -->
+  <section class="dates-section" id="dates">
+    <h2>Your Date Ideas ✨</h2>
+    <div class="dates-grid" id="dates-grid"></div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">Made with ❤️ by Dhaniya</div>
+
+  <script>
+    // ═══ Data ═══
+    const DATES = [
+      { id:1, title:"Sunrise or sunset watching", desc:"Hold hands and watch the sky change colors together", icon:"🌅" },
+      { id:2, title:"Thrift store challenge (₹500 budget each)", desc:"Find the sweetest gift for each other", icon:"🛍️" },
+      { id:3, title:"Bookstore date — pick a book for each other", desc:"Pick a book for each other with love", icon:"📚" },
+      { id:4, title:"Long walk with deep questions", desc:"Talk about your dreams and feelings", icon:"🚶" },
+      { id:5, title:"Cook a new cuisine together", desc:"Make something special with love", icon:"🍳" },
+      { id:6, title:"Board game night", desc:"Laugh, tease, and enjoy each other's company", icon:"🎲" },
+      { id:7, title:"Bad movie night with commentary", desc:"Cuddle and make fun of the movie together", icon:"🎬" },
+      { id:8, title:"Street photography challenge", desc:"Capture beautiful moments of each other", icon:"📸" },
+      { id:9, title:"Visit a museum or art gallery", desc:"Admire beauty and share thoughts", icon:"🖼️" },
+      { id:10, title:"Build a playlist for each other", desc:"Songs that remind you of your love", icon:"🎵" },
+      { id:11, title:"Gym date or workout together", desc:"Get strong as a couple", icon:"💪" },
+      { id:12, title:"Pottery or painting class", desc:"Create something together with your hands", icon:"🏺" },
+      { id:13, title:"Visit a local market and explore", desc:"Enjoy the colors, smells, and each other", icon:"🏪" },
+      { id:14, title:"Try a new sport together", desc:"Have fun and be playful", icon:"🏸" },
+      { id:15, title:"Ice cream crawl", desc:"Try different flavors and feed each other", icon:"🍦" },
+      { id:16, title:"Write letters to your future selves", desc:"Share your hopes and promises", icon:"✉️" },
+      { id:17, title:"Read poetry out loud", desc:"Whisper sweet words to each other", icon:"📖" },
+      { id:18, title:"Go stargazing", desc:"Lie down and dream under the stars", icon:"⭐" },
+      { id:19, title:"Volunteer somewhere together", desc:"Spread love and kindness", icon:"🤝" },
+      { id:20, title:"Watch airplanes take off at the airport", desc:"Dream about your future trips", icon:"✈️" },
+      { id:21, title:"DIY pizza night at home", desc:"Cook and laugh in the kitchen", icon:"🍕" },
+      { id:22, title:"Arcade date", desc:"Play games and win prizes for each other", icon:"🕹️" },
+      { id:23, title:"Visit a pet shelter", desc:"Give love to animals together", icon:"🐾" },
+      { id:24, title:"Dance in your living room", desc:"Hold each other and sway slowly", icon:"💃" },
+      { id:25, title:"Cook blindfolded challenge", desc:"Fun, messy, and full of laughter", icon:"🧑‍🍳" },
+      { id:26, title:"Plan a dream vacation together", desc:"Imagine your perfect trip", icon:"🌍" },
+      { id:27, title:"Go to a live open mic", desc:"Enjoy music and each other's reactions", icon:"🎤" },
+      { id:28, title:"Create a vision board", desc:"Build your future dreams together", icon:"🎯" },
+      { id:29, title:"Play 20 deep questions", desc:"Get to know each other even more deeply", icon:"🃏" },
+      { id:30, title:"Go on a random bus/train ride", desc:"Enjoy the journey, not just the destination", icon:"🚂" },
+      { id:31, title:"Visit a temple/church/quiet place and reflect", desc:"Feel peaceful together", icon:"🕊️" },
+      { id:32, title:"Photography scavenger hunt", desc:"Find beauty in small things together", icon:"📷" },
+      { id:33, title:"Try a new café only for dessert", desc:"Sweet moments and sweet talks", icon:"🧁" },
+      { id:34, title:"Cook only with ingredients already at home", desc:"Turn simple into special", icon:"🥘" },
+      { id:35, title:"Make reels or short films together", desc:"Capture your love story", icon:"🎥" },
+      { id:36, title:"Picnic in a park", desc:"Simple, cozy, and full of love", icon:"🧺" },
+      { id:37, title:"Paint each other (badly)", desc:"Laugh at your silly portraits", icon:"🎨" },
+      { id:38, title:"Watch childhood cartoons", desc:"Relive happy memories together", icon:"📺" },
+      { id:39, title:"Karaoke night", desc:"Sing your hearts out for each other", icon:"🎤" },
+      { id:40, title:"Learn a TikTok or dance trend", desc:"Be silly and cute together", icon:"🕺" },
+      { id:41, title:"Night drive with no destination", desc:"Just you, music, and endless talks", icon:"🚗" },
+      { id:42, title:"Create a couple bucket list", desc:"Dream big as a team", icon:"📝" },
+      { id:43, title:"Try meditation together", desc:"Breathe and connect deeply", icon:"🧘" },
+      { id:44, title:"Compare childhood stories", desc:"Share your roots and smile", icon:"👶" },
+      { id:45, title:"Watch a documentary and debate it", desc:"Learn and grow together", icon:"🎓" },
+      { id:46, title:"Go to a bookstore and read first pages dramatically", desc:"Make it fun and romantic", icon:"🎭" },
+      { id:47, title:"Visit a nearby city for a few hours", desc:"Mini adventure together", icon:"🏙️" },
+      { id:48, title:"Cook breakfast for dinner", desc:"Break the rules sweetly", icon:"🥞" },
+      { id:49, title:"Write 5 things you admire about each other", desc:"Make each other feel special", icon:"💌" },
+      { id:50, title:"Sit somewhere quiet and just talk without phones", desc:"Pure connection and love", icon:"💕" },
+    ];
+
+    // ═══ State ═══
+    const KEY = 'simp_chong_love';
+    let completed = new Set();
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) completed = new Set(JSON.parse(raw));
+    } catch(e) {}
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify([...completed])); } catch(e) {}
+    }
+
+    // ═══ Render ═══
+    const grid = document.getElementById('dates-grid');
+
+    function render() {
+      grid.innerHTML = '';
+      DATES.forEach(d => {
+        const done = completed.has(d.id);
+        const card = document.createElement('div');
+        card.className = 'date-card' + (done ? ' completed' : '');
+        card.innerHTML = `
+          <span class="card-num">${d.id}</span>
+          <div class="card-body">
+            <div class="card-title">${d.title}</div>
+            <div class="card-desc">${d.desc}</div>
+          </div>
+          <span class="card-icon">${d.icon}</span>
+          <span class="card-check">${done ? '💖' : ''}</span>
+        `;
+        card.addEventListener('click', (e) => toggle(d.id, e));
+        grid.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    function toggle(id, event) {
+      if (completed.has(id)) {
+        completed.delete(id);
+      } else {
+        completed.add(id);
+        spawnHearts(event.clientX, event.clientY);
+      }
+      save();
+      render();
+    }
+
+    function updateProgress() {
+      const n = completed.size;
+      document.getElementById('progress-count').textContent = `${n} / 50`;
+      document.getElementById('heart-count').textContent = n;
+      document.getElementById('progress-fill').style.width = `${(n / 50) * 100}%`;
+    }
+
+    // ═══ Heart pop ═══
+    function spawnHearts(x, y) {
+      const emojis = ['❤️','💖','💕','💗','✨'];
+      for (let i = 0; i < 5; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart-pop';
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = (x + (Math.random() - 0.5) * 60) + 'px';
+        h.style.top = (y + (Math.random() - 0.5) * 30) + 'px';
+        h.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
+    }
+
+    // ═══ Background hearts ═══
+    function createBgHearts() {
+      const container = document.getElementById('bg-hearts');
+      const emojis = ['💕','💖','🌸','✨','💗'];
+      for (let i = 0; i < 15; i++) {
+        const s = document.createElement('span');
+        s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        s.style.left = Math.random() * 100 + '%';
+        s.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+        s.style.animationDuration = (12 + Math.random() * 18) + 's';
+        s.style.animationDelay = (Math.random() * 15) + 's';
+        container.appendChild(s);
+      }
+    }
+
+    // ═══ Init ═══
+    createBgHearts();
+    render();
+  </script>
+</body>
+</html>
